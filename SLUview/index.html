@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLUview (Undergrad)</title>
+  <link rel="stylesheet" href="slu.css">
+</head>
+
+<body>
+  <header>
+    <h1>SLUview</h1>
+    <nav>
+      <a href="#">Filters</a>
+      <a href="#">Featured</a>
+      <a href="#">Reviews</a>
+    </nav>
+  </header>
+  <main class="container">
+    <aside class="filters">
+      <h2>Filter</h2>
+      <div class="filter-column">
+        <label for="Category">Category</label>
+        <select id="category">
+          <option value="All" selected>All</option>
+          <option value="Coffee">Coffee</option>
+          <option value="Restaurants">Restaurants</option>
+          <option value="Hotels">Hotels</option>
+        </select>
+      </div>
+
+      <div class="filter-column">
+        <label for="price">Price</label>
+        <select id="price">
+          <option value="all" selected>All</option>
+          <option value="0-10">$0 - $10</option>
+          <option value="10-50">$10 - $50</option>
+          <option value="50-100">$50 - $100</option>
+          <option value="100-500">$100 - $500</option>
+          <option value="500+">$500+</option>
+        </select>
+      </div>
+
+      <div class="filter-column">
+        <label for="price">Min Rating</label>
+        <input type="number" value="4" min="1" max="5">
+      </div>
+    </aside>
+    <section class="businesses">
+      <h2>Featured Businesses</h2>
+      <div class="card">
+        <h3>Coffee House A</h3>
+        <p>Coffee & Tea · St. Louis, MO · $$ · ★ 4.5</p>
+        <p>Neighborhood spot with pour-over and pastries.</p>
+      </div>
+      <div class="card">
+        <h3>City Bistro</h3>
+        <p>Restaurants · St. Louis, MO · $$$ · ★ 4.2</p>
+        <p>Seasonal menu with local ingredients and patio seating.</p>
+      </div>
+      <div class="card">
+        <h3>Riverfront Hotel</h3>
+        <p>Hotels · St. Louis, MO · $$$ · ★ 4.1</p>
+        <p>Modern rooms, Mississippi views, and free breakfast.</p>
+      </div>
+    </section>
+    <section class="reviews">
+      <h2>Latest Reviews</h2>
+      <div id="reviews-container"></div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy 2025 SLUview class project</p>
+  </footer>
+
+  <script>
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById('reviews-container');
+        container.innerHTML = '';
+
+        data.forEach(review => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          card.innerHTML = `
+            <p><strong>${review.reviewer}</strong> · ${review.stars} · ${review.date}</p>
+            <p>${review.review_text}</p>
+          `;
+
+          container.appendChild(card);
+        });
+      })
+      .catch(error => console.error('Error loading reviews:', error));
+  </script>
+</body>
+
+</html>

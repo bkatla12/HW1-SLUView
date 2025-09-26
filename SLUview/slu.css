@@ -1,0 +1,75 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #fafafa;
+  color: #333;
+}
+header {
+  background: #004080;
+  color: white;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+nav a {
+  margin-left: 1rem;
+  color: #cce0ff;
+  text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+.container {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-column {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 4px;
+  width: 80%;
+}
+
+.filter-column select,
+.filter-column input {
+  background-color: #fff;
+  padding: 4px;
+}
+
+h2 { border-bottom: 2px solid #ddd; padding-bottom: 0.3rem; }
+.card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  background: #eee;
+}
+@media (max-width: 900px) {
+  .container { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .container { grid-template-columns: 1fr; }
+}
+
+/* Glow animation on card hover */
+.card:hover {
+  border: 2px solid #4da6ff;
+  box-shadow: 0 0 10px #4da6ff, 0 0 20px #80bfff;
+  transition: all 0.3s ease-in-out;
+}

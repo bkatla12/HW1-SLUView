@@ -1,0 +1,6 @@
+curl -L "https://www.yelp.com/biz/the-bungalows-at-calistoga-calistoga-2#reviews" -o listing.html
+
+https://www.tripadvisor.com/Rentals
+
+https://www.tripadvisor.com/VacationRentalReview-g60636-d18702068-A_C_North_Shore_Maui_Paia_Kuau_Just_steps_away_to_Mama_s_and_beach-Paia_Maui_Hawaii.html#REVIEWS
+
